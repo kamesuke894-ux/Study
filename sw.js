@@ -1,6 +1,6 @@
 const SCOPE = self.registration.scope;
 const PREFIX = `study-notebook:${SCOPE}:`;
-const CACHE = PREFIX + '1.0.0';
+const CACHE = PREFIX + '1.0.0-layout1';
 const FILES = ['index.html','manifest.json','icon-192.png','icon-512.png'].map(p => new URL(p,SCOPE).href);
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u,{cache:'reload'}))))));
 // Activate naturally after existing app windows close; never force a page reload.
